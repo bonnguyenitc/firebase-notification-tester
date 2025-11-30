@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FCM Notification Sender</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Send Notification</h1>
+            <p>Firebase Cloud Messaging</p>
+        </header>
+
+        <main>
+            <form id="notificationForm">
+                <div class="form-group">
+                    <label for="token">Device Token <span class="required">*</span></label>
+                    <input type="text" id="token" name="token" placeholder="Enter device registration token" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Title <span class="required">*</span></label>
+                    <input type="text" id="title" name="title" placeholder="Notification Title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="body">Body <span class="required">*</span></label>
+                    <textarea id="body" name="body" rows="3" placeholder="Notification Body" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="data">Data JSON (Optional)</label>
+                    <textarea id="data" name="data" rows="4" placeholder='{"key": "value", "action": "navigate"}'></textarea>
+                    <small>Valid JSON object for custom data payload.</small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="sendBtn">
+                        <span class="btn-text">Send Notification</span>
+                        <div class="loader hidden"></div>
+                    </button>
+                </div>
+            </form>
+
+            <div id="statusMessage" class="status-message hidden"></div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
